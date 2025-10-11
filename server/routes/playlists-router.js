@@ -17,5 +17,6 @@ router.get('/playlistpairs', PlaylistController.readPlaylistPairs)
 router.post('/update/rename_list/:id', PlaylistController.renamePlaylist)
 router.delete('/update/delete_list/:id', PlaylistController.deletePlaylist)
 router.post('/update/new_song/:id', PlaylistController.addSong)
+router.post('/update/move_song/:id', PlaylistController.moveSongs)
 
 module.exports = router

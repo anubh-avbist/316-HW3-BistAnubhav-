@@ -153,7 +153,7 @@ addSong = async (req, res) => {
 
         }).catch(err => {
             console.log("ERROR: " + err);
-            return res.status(400).json({success: false, playlist: list, message: "Saving error!"});
+            return res.status(400).json({success: false, message: "Saving error!"});
         });
         
     }).catch(err => {
@@ -163,6 +163,37 @@ addSong = async (req, res) => {
 }
 
 
+moveSongs = async (req, res) => {
+    const body = req.body;
+    const index_to_move = body.index_to_move;
+    const destination_index = body.destination_index;
+    
+    await Playlist.findOne({ _id: req.params.id }, (err, list) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        if(list == null){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        let moving_song = list.songs.splice(index_to_move, 1)[0];
+        list.songs.splice(destination_index, 0, moving_song);
+        
+        list.save().then(()=>{
+            return res.status(200).json({success: true, playlist: list, message: "Songs moved!"});
+
+        }).catch(err => {
+            console.log("ERROR: " + err);
+            return res.status(400).json({success: false, message: "Saving error!"});
+        });
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+}
+
 module.exports = {
     createPlaylist,
     readAllPlaylists,
@@ -170,5 +201,6 @@ module.exports = {
     readPlaylistById,
     renamePlaylist,
     deletePlaylist,
-    addSong
+    addSong,
+    moveSongs
 }
