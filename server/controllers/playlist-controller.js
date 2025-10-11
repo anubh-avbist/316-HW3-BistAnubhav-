@@ -83,9 +83,43 @@ readPlaylistPairs = async (req, res) => {
     }).catch(err => console.log(err))
 }
 
+// Things I Made:
+renamePlaylist = async (req, res) => {
+
+    const body = req.body;
+    let newName = body.newName;
+
+    await Playlist.findOne({ _id: req.params.id }, (err, list) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        if(list == null){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        list.name = newName;
+        list.save().then(()=>{
+            return res.status(200).json({success: true, returnedList: list, message: "IT HAPPENED"});
+
+        }).catch(err => {
+            console.log("ERROR: " + err);
+            return res.status(200).json({success: true, returnedList: list, message: "Saving error!"});
+        });
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(200).json({success: true, returnedList: list, message: "Find_one error!"});
+    });
+
+}  
+
+
+
 module.exports = {
     createPlaylist,
     readAllPlaylists,
     readPlaylistPairs,
     readPlaylistById,
+    renamePlaylist
 }

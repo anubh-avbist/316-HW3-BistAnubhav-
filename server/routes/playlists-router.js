@@ -13,5 +13,7 @@ router.post('/playlist', PlaylistController.createPlaylist)
 router.get('/playlist/:id', PlaylistController.readPlaylistById)
 router.get('/playlists', PlaylistController.readAllPlaylists)
 router.get('/playlistpairs', PlaylistController.readPlaylistPairs)
+// Things I Added:
+router.post('/update/rename_list/:id', PlaylistController.renamePlaylist)
 
 module.exports = router
