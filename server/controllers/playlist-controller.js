@@ -116,10 +116,29 @@ renamePlaylist = async (req, res) => {
 
 
 
+deletePlaylist = async (req, res) => {
+
+    await Playlist.deleteOne({ _id: req.params.id }, (err, result) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        return res.status(200).json({success: true, message: "List successfully deleted.", result: JSON.stringify(result)});
+
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+
+
+}  
+
+
 module.exports = {
     createPlaylist,
     readAllPlaylists,
     readPlaylistPairs,
     readPlaylistById,
-    renamePlaylist
+    renamePlaylist,
+    deletePlaylist
 }
