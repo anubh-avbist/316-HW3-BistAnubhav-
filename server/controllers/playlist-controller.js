@@ -225,6 +225,37 @@ deleteSong = async (req, res) => {
 }
 
 
+changeSong = async (req, res) => {
+    const body = req.body;
+    const editIndex = body.song_index;
+    const updatedSong = body.updated_song;
+    
+    await Playlist.findOne({ _id: req.params.id }, (err, list) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        if(list == null){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        list.songs[editIndex] = updatedSong;
+        
+        list.save().then(()=>{
+            return res.status(200).json({success: true, updatedSong: updatedSong, message: "Song updated!"});
+
+        }).catch(err => {
+            console.log("ERROR: " + err);
+            return res.status(400).json({success: false, message: "Saving error!"});
+        });
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+}
+
+
 module.exports = {
     createPlaylist,
     readAllPlaylists,
@@ -234,5 +265,6 @@ module.exports = {
     deletePlaylist,
     addSong,
     moveSongs,
-    deleteSong
+    deleteSong,
+    changeSong
 }
