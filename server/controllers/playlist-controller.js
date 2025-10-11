@@ -100,16 +100,16 @@ renamePlaylist = async (req, res) => {
 
         list.name = newName;
         list.save().then(()=>{
-            return res.status(200).json({success: true, returnedList: list, message: "IT HAPPENED"});
+            return res.status(200).json({success: true, playlist: list, message: "Song succesfully renamed"});
 
         }).catch(err => {
             console.log("ERROR: " + err);
-            return res.status(200).json({success: true, returnedList: list, message: "Saving error!"});
+            return res.status(400).json({success: false, message: "Saving error!"});
         });
         
     }).catch(err => {
         console.log("ERROR: " + err);
-        return res.status(200).json({success: true, returnedList: list, message: "Find_one error!"});
+        return res.status(400).json({success: false, message: "Find_one error!"});
     });
 
 }  
@@ -129,9 +129,38 @@ deletePlaylist = async (req, res) => {
         console.log("ERROR: " + err);
         return res.status(400).json({success: false, message: "Find_one error!"});
     });
-
-
 }  
+
+addSong = async (req, res) => {
+    await Playlist.findOne({ _id: req.params.id }, (err, list) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        if(list == null){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        list.songs.push({
+            title: "Untitled",
+            artist: "???",
+            year: 2000,
+            youTubeId: "dQw4w9WgXcQ"
+        })
+
+        list.save().then(()=>{
+            return res.status(200).json({success: true, playlist: list, message: "New song added"});
+
+        }).catch(err => {
+            console.log("ERROR: " + err);
+            return res.status(400).json({success: false, playlist: list, message: "Saving error!"});
+        });
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+}
 
 
 module.exports = {
@@ -140,5 +169,6 @@ module.exports = {
     readPlaylistPairs,
     readPlaylistById,
     renamePlaylist,
-    deletePlaylist
+    deletePlaylist,
+    addSong
 }
