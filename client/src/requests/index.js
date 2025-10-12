@@ -25,12 +25,14 @@ const api = axios.create({
 export const createPlaylist = (payload) => api.post(`/playlist`, payload)
 export const readPlaylistById = (id) => api.get(`/playlist/${id}`)
 export const readPlaylistPairs = () => api.get('playlistpairs')
+export const renamePlaylist = (id, payload) => api.post(`/update/rename_list/${id}`, payload)
 export const deletePlaylist = (id) => api.delete(`/update/delete_list/${id}`)
 
 const requestSender = {
     createPlaylist,
     readPlaylistById,
     readPlaylistPairs,
+    renamePlaylist,
     deletePlaylist
 }
 

@@ -64,8 +64,8 @@ export const useGlobalStore = () => {
             case GlobalStoreActionType.CHANGE_LIST_NAME: {
                 return setStore({
                     currentModal : CurrentModal.NONE,
-                    idNamePairs: payload.idNamePairs,
-                    currentList: payload.playlist,
+                    idNamePairs: store.idNamePairs,
+                    currentList: store.playlist,
                     currentSongIndex: -1,
                     currentSong: null,
                     newListCounter: store.newListCounter,
@@ -132,7 +132,6 @@ export const useGlobalStore = () => {
             }
             // DELETE A LIST
             case GlobalStoreActionType.DELETE_LIST : {
-                store.loadIdNamePairs();
                 return setStore({
                     currentModal : CurrentModal.NONE,
                     idNamePairs: store.idNamePairs,
@@ -221,8 +220,18 @@ export const useGlobalStore = () => {
     // RESPONSE TO EVENTS INSIDE OUR COMPONENTS.
 
     // THIS FUNCTION PROCESSES CHANGING A LIST NAME
-    store.changeListName = function (id, newName) {
- 
+    store.changeListName = function (id, name) {
+        async function asyncChangeListName() {
+            let payload = { newName: name };
+            const response = await requestSender.renamePlaylist(id, payload);
+            if (response.data.success) {
+                storeReducer({
+                    type: GlobalStoreActionType.CHANGE_LIST_NAME
+                })  
+                store.loadIdNamePairs();
+            }
+        }
+        asyncChangeListName();
     }
 
     // THIS FUNCTION PROCESSES CLOSING THE CURRENTLY LOADED LIST
@@ -300,7 +309,8 @@ export const useGlobalStore = () => {
             if (response.data.success) {
                 storeReducer({
                     type: GlobalStoreActionType.DELETE_LIST
-                })     
+                })  
+                store.loadIdNamePairs();
             }
         }
         asyncdeleteMarkedList();
