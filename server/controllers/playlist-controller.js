@@ -255,6 +255,27 @@ changeSong = async (req, res) => {
     });
 }
 
+getLists = async (req, res) => {
+    const body = req.body;
+    const startString = body.start_string;
+    
+    await Playlist.find({ name: {$regex: `^${startString}`} }, (err, lists) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        if(lists.length == 0){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        return res.status(200).json({success: true, message: "Sucessfully found " + lists.length + " playlists!", playlists: lists});
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+}
+
 
 module.exports = {
     createPlaylist,
@@ -266,5 +287,6 @@ module.exports = {
     addSong,
     moveSongs,
     deleteSong,
-    changeSong
+    changeSong,
+    getLists
 }
