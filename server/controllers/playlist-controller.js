@@ -226,8 +226,7 @@ moveSongs = async (req, res) => {
 
 
 deleteSong = async (req, res) => {
-    const body = req.body;
-    const deletion_index = body.deletion_index;
+    const deletion_index = req.params.index;
     
     await Playlist.findOne({ _id: req.params.id }, (err, list) => {
         if (err) {
