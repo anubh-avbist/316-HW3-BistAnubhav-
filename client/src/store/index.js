@@ -375,7 +375,14 @@ export const useGlobalStore = () => {
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
     // start TO end AND ADJUSTS ALL OTHER ITEMS ACCORDINGLY
     store.moveSong = function(start, end) {
-
+        console.log(start, end);
+        async function asyncMoveSong() {
+            const response = await requestSender.moveSong(store.currentList._id, {index_to_move: start, destination_index: end});
+            if (response.data.success) {
+                store.setCurrentList(store.currentList._id);
+            }
+        }
+        asyncMoveSong();   
     }
     // THIS FUNCTION REMOVES THE SONG AT THE index LOCATION
     // FROM THE CURRENT LIST
@@ -388,7 +395,8 @@ export const useGlobalStore = () => {
                 store.setCurrentList(store.currentList._id);
             }
         }
-        asyncRemoveSong();    }
+        asyncRemoveSong();    
+    }
     // THIS FUNCTION UPDATES THE TEXT IN THE ITEM AT index TO text
     store.updateSong = function(index, songData) {
 

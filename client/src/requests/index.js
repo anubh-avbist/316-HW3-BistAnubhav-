@@ -29,6 +29,7 @@ export const renamePlaylist = (id, payload) => api.post(`/update/rename_list/${i
 export const deletePlaylist = (id) => api.delete(`/update/delete_list/${id}`)
 export const deleteSong = (id, index) => api.delete(`/update/delete_song/${id}/${index}`)
 export const createSong = (id, payload) => api.post(`/update/create_song/${id}`, payload)
+export const moveSong = (id, payload) => api.post(`/update/move_song/${id}`, payload)
 
 const requestSender = {
     createPlaylist,
@@ -37,7 +38,8 @@ const requestSender = {
     renamePlaylist,
     deletePlaylist,
     deleteSong,
-    createSong
+    createSong,
+    moveSong
 }
 
 export default requestSender
