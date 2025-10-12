@@ -28,6 +28,7 @@ export const GlobalStoreActionType = {
     CREATE_NEW_LIST: "CREATE_NEW_LIST",
     LOAD_ID_NAME_PAIRS: "LOAD_ID_NAME_PAIRS",
     MARK_LIST_FOR_DELETION: "MARK_LIST_FOR_DELETION",
+    DELETE_LIST: "DELETE_LIST",
     SET_CURRENT_LIST: "SET_CURRENT_LIST",
     SET_LIST_NAME_EDIT_ACTIVE: "SET_LIST_NAME_EDIT_ACTIVE",
     EDIT_SONG: "EDIT_SONG",
@@ -128,6 +129,21 @@ export const useGlobalStore = () => {
                     listIdMarkedForDeletion: payload.id,
                     listMarkedForDeletion: payload.playlist
                 });
+            }
+            // DELETE A LIST
+            case GlobalStoreActionType.DELETE_LIST : {
+                store.loadIdNamePairs();
+                return setStore({
+                    currentModal : CurrentModal.NONE,
+                    idNamePairs: store.idNamePairs,
+                    currentList: null,
+                    currentSongIndex: -1,
+                    currentSong: null,
+                    newListCounter: store.newListCounter,
+                    listNameActive: false,
+                    listIdMarkedForDeletion: null,
+                    listMarkedForDeletion: null
+                })
             }
             // UPDATE A LIST
             case GlobalStoreActionType.SET_CURRENT_LIST: {
@@ -279,6 +295,15 @@ export const useGlobalStore = () => {
         getListToDelete(id);
     }
     store.deleteMarkedList = function() {
+        async function asyncdeleteMarkedList() {
+            const response = await requestSender.deletePlaylist(store.listMarkedForDeletion._id);
+            if (response.data.success) {
+                storeReducer({
+                    type: GlobalStoreActionType.DELETE_LIST
+                })     
+            }
+        }
+        asyncdeleteMarkedList();
         store.hideModals();
     }
     // THIS FUNCTION SHOWS THE MODAL FOR PROMPTING THE USER
