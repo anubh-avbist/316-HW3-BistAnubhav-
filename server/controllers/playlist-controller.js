@@ -276,6 +276,11 @@ getLists = async (req, res) => {
     });
 }
 
+songEquals = (songA, songB) => {
+   
+    return (songA.title === songB.title) && (songA.year === songB.year) && (songA.youTubeId == songB.youTubeId) && (songA.artist === songB.artist);
+}
+
 getSongs = async (req, res) => {
     const body = req.body;
     const songTemplate = body.song;
@@ -304,7 +309,16 @@ getSongs = async (req, res) => {
                 })
 
                 if(matched){
-                    valid_songs.push(song);
+                    // Remove duplicates
+                    let unique = true;
+                    valid_songs.forEach(addedSong => {
+                        if(songEquals(addedSong, song)){
+                            unique = false;
+                        }
+                    })
+                    if(unique){
+                        valid_songs.push(song);
+                    }
                 }
             });
         })
