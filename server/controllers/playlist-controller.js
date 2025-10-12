@@ -265,10 +265,50 @@ getLists = async (req, res) => {
         }
 
         if(lists.length == 0){
-            return res.status(400).json({ success: false, message: "No list found!"})
+            return res.status(400).json({ success: false, playlists: lists, message: "No list found!"})
         }
 
         return res.status(200).json({success: true, message: "Sucessfully found " + lists.length + " playlists!", playlists: lists});
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+}
+
+getSongs = async (req, res) => {
+    const body = req.body;
+    const songTemplate = body.song;
+    
+    // Filter by all playlists
+    await Playlist.find({}, (err, lists) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        let valid_songs = [];
+
+        if(lists.length == 0){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        // Match each song within each list
+        lists.forEach(list => {
+            list.songs.forEach(song => {
+                let matched = true;
+
+                Object.keys(songTemplate).forEach(key =>{
+                    if(songTemplate[key] !== song[key]){
+                        matched = false;
+                    }
+                })
+
+                if(matched){
+                    valid_songs.push(song);
+                }
+            });
+        })
+        return res.status(200).json({success: true, message: "Sucessfully found " + valid_songs.length + " songs!", songs: valid_songs});
         
     }).catch(err => {
         console.log("ERROR: " + err);
@@ -288,5 +328,6 @@ module.exports = {
     moveSongs,
     deleteSong,
     changeSong,
-    getLists
+    getLists,
+    getSongs
 }
