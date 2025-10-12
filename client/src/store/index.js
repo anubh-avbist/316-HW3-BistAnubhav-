@@ -390,7 +390,6 @@ export const useGlobalStore = () => {
         async function asyncRemoveSong() {
             let id = store.currentList._id;            
             const response = await requestSender.deleteSong(id, index);
-            console.log("DELETED SONG: " + JSON.stringify(response.data.deletedSong));
             if (response.data.success) {
                 store.setCurrentList(store.currentList._id);
             }
@@ -399,7 +398,18 @@ export const useGlobalStore = () => {
     }
     // THIS FUNCTION UPDATES THE TEXT IN THE ITEM AT index TO text
     store.updateSong = function(index, songData) {
-
+        async function asyncUpdateSong() {
+            let id = store.currentList._id;          
+            let payload = {
+                song_index: index,
+                updated_song: songData
+            }  
+            const response = await requestSender.changeSong(id, payload);
+            if (response.data.success) {
+                store.setCurrentList(store.currentList._id);
+            }
+        }
+        asyncUpdateSong();  
     }
     // THIS ADDS A BRAND NEW SONG
     store.addNewSong = () => {
