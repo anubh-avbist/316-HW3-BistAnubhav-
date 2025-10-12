@@ -162,6 +162,36 @@ addSong = async (req, res) => {
     });
 }
 
+createSong = async (req, res) => {
+    const body = req.body;
+    const index = body.index;
+    const song = body.song;
+
+    await Playlist.findOne({ _id: req.params.id }, (err, list) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+
+        if(list == null){
+            return res.status(400).json({ success: false, message: "No list found!"})
+        }
+
+        list.songs.splice(index,0,song);
+
+        list.save().then(()=>{
+            return res.status(200).json({success: true, playlist: list, message: "New song created"});
+
+        }).catch(err => {
+            console.log("ERROR: " + err);
+            return res.status(400).json({success: false, message: "Saving error!"});
+        });
+        
+    }).catch(err => {
+        console.log("ERROR: " + err);
+        return res.status(400).json({success: false, message: "Find_one error!"});
+    });
+}
+
 
 moveSongs = async (req, res) => {
     const body = req.body;
@@ -339,6 +369,7 @@ module.exports = {
     renamePlaylist,
     deletePlaylist,
     addSong,
+    createSong,
     moveSongs,
     deleteSong,
     changeSong,
