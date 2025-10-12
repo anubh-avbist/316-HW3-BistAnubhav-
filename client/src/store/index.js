@@ -363,6 +363,13 @@ export const useGlobalStore = () => {
     // THIS FUNCTION CREATES A NEW SONG IN THE CURRENT LIST
     // USING THE PROVIDED DATA AND PUTS THIS SONG AT INDEX
     store.createSong = function(index, song) {
+        async function asyncCreateSong() {
+            const response = await requestSender.createSong(store.currentList._id, {index: index, song: song});
+            if (response.data.success) {
+                store.setCurrentList(store.currentList._id);
+            }
+        }
+        asyncCreateSong();
 
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
@@ -373,24 +380,32 @@ export const useGlobalStore = () => {
     // THIS FUNCTION REMOVES THE SONG AT THE index LOCATION
     // FROM THE CURRENT LIST
     store.removeSong = function(index) {
-
-    }
+        async function asyncRemoveSong() {
+            let id = store.currentList._id;            
+            const response = await requestSender.deleteSong(id, index);
+            console.log("DELETED SONG: " + JSON.stringify(response.data.deletedSong));
+            if (response.data.success) {
+                store.setCurrentList(store.currentList._id);
+            }
+        }
+        asyncRemoveSong();    }
     // THIS FUNCTION UPDATES THE TEXT IN THE ITEM AT index TO text
     store.updateSong = function(index, songData) {
 
     }
     // THIS ADDS A BRAND NEW SONG
     store.addNewSong = () => {
-
+        store.addCreateSongTransaction(store.currentList.songs.length, "Untitled", "???", "dQw4w9WgXcQ",2000);
     }
     
     // THIS FUNCDTION ADDS A CreateSong_Transaction TO THE TRANSACTION STACK
-    store.addCreateSongTransaction = (index, title, artist, youTubeId) => {
+    store.addCreateSongTransaction = (index, title, artist, youTubeId, year) => {
         // ADD A SONG ITEM AND ITS NUMBER
         let song = {
             title: title,
             artist: artist,
-            youTubeId: youTubeId
+            youTubeId: youTubeId,
+            year: year
         };
         let transaction = new CreateSong_Transaction(store, index, song);
         tps.processTransaction(transaction);
