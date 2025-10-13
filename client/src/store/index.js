@@ -375,7 +375,6 @@ export const useGlobalStore = () => {
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
     // start TO end AND ADJUSTS ALL OTHER ITEMS ACCORDINGLY
     store.moveSong = function(start, end) {
-        console.log(start, end);
         async function asyncMoveSong() {
             const response = await requestSender.moveSong(store.currentList._id, {index_to_move: start, destination_index: end});
             if (response.data.success) {
@@ -443,7 +442,8 @@ export const useGlobalStore = () => {
         let oldSongData = {
             title: song.title,
             artist: song.artist,
-            youTubeId: song.youTubeId
+            youTubeId: song.youTubeId,
+            year: song.year
         };
         let transaction = new UpdateSong_Transaction(this, index, oldSongData, newSongData);        
         tps.processTransaction(transaction);
