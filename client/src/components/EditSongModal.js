@@ -70,7 +70,7 @@ function EditSongModal() {
                     <input
                         id="edit-song-modal-year-textfield"
                         className='modal-textfield'
-                        type="text"
+                        type="number"
                         defaultValue={year}
                         onChange={handleUpdateYear} />
                     <div id="you-tube-id-prompt" className="modal-prompt">You Tube Id:</div>
