@@ -388,7 +388,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:4000/api/update/create_song/68eaa8ffb51f3050f3be9734",
+							"raw": "http://localhost:4000/api/update/create_song/68ec2154c3e8d6070f58d9df",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -398,7 +398,7 @@
 								"api",
 								"update",
 								"create_song",
-								"68eaa8ffb51f3050f3be9734"
+								"68ec2154c3e8d6070f58d9df"
 							]
 						}
 					},
@@ -471,17 +471,8 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"deletion_index\": 0\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:4000/api/update/delete_song/68eaa91eb51f3050f3be9782",
+							"raw": "http://localhost:4000/api/update/delete_song/68ec257722ced4228f02141d/7",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -491,7 +482,8 @@
 								"api",
 								"update",
 								"delete_song",
-								"68eaa91eb51f3050f3be9782"
+								"68ec257722ced4228f02141d",
+								"7"
 							]
 						}
 					},
