@@ -49,7 +49,7 @@ function PlaylistCard(props) {
     function handleKeyPress(event) {
         if (event.code === "Enter") {
             let id = event.target.id.substring("list-".length);
-            store.changeListName(id, text);
+            store.changeListName(id, event.target.value === "" ? "Untitled" : event.target.value);
             toggleEdit();
         }
     }
